@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StyleSavvy – Checkout</title>
+    <style>
+        body {
+            background-color: #fdfbff;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            background-color: #9b59b6;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(155, 89, 182, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #8e44ad;
+            margin-bottom: 30px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 15px;
+            color: #2c3e50;
+        }
+
+        input, select {
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background-color: #9b59b6;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+
+        button:hover {
+            background-color: #8e44ad;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="register.html">Register/Login</a>
+        <a href="products.html">Product Listings</a>
+        <a href="product-detail.html">Product Detail</a>
+        <a href="search.html">Search/Filter</a>
+        <a href="cart.html">Shopping Cart</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="wishlist.html">Wishlist</a>
+    </nav>
+
+    <!-- Checkout Form -->
+    <div class="container">
+        <h2>Checkout & Payment</h2>
+        <form>
+            <!-- Billing Info -->
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" name="fullname" placeholder="e.g. Priya Sharma">
+
+            <label for="address">Shipping Address</label>
+            <input type="text" id="address" name="address" placeholder="e.g. 123, MG Road, Mumbai">
+
+            <label for="pincode">PIN Code</label>
+            <input type="text" id="pincode" name="pincode" placeholder="e.g. 400001">
+
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" name="phone" placeholder="e.g. 9876543210">
+
+            <!-- Payment Info -->
+            <label for="card">Card Number</label>
+            <input type="text" id="card" name="card" placeholder="XXXX-XXXX-XXXX-1234">
+
+            <label for="expiry">Expiry Date</label>
+            <input type="month" id="expiry" name="expiry">
+
+            <label for="cvv">CVV</label>
+            <input type="text" id="cvv" name="cvv" placeholder="123">
+
+            <button type="submit">Confirm Order</button>
+        </form>
+    </div>
+
+</body>
+</html>
