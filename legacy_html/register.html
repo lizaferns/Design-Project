@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleSavvy – Account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html">Account</a>
+        <a href="products.html">Collections</a>
+        <a href="product-detail.html">Details</a>
+        <a href="search.html">Search</a>
+        <a href="cart.html">Cart</a>
+        <a href="checkout.html">Checkout</a>
+    </nav>
+
+    <!-- Content -->
+    <main class="container">
+        
+        <div class="animate-fade">
+            <header class="center">
+                <h1>Join the Fashion Circle</h1>
+                <p class="subtitle">Sign up for exclusive access to trends and drops.</p>
+            </header>
+
+            <section class="mt-4">
+                <form onsubmit="event.preventDefault(); alert('Registration successful!')">
+                    <h2 class="center">Registration</h2>
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="Liza Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="liza@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%;">Create Account</button>
+                </form>
+            </section>
+
+            <section class="mt-4">
+                <form onsubmit="event.preventDefault(); alert('Logged in successfully!')">
+                    <h2 class="center">Welcome Back</h2>
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" name="login-email" placeholder="liza@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" name="login-password" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%; background: var(--secondary);">Login</button>
+                </form>
+            </section>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 StyleSavvy. Designed with 💜 for fashion lovers.</p>
+    </footer>
+
+</body>
+</html>
