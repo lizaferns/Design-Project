@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleSavvy – Cart</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        th, td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        tr:last-child td { border-bottom: none; }
+        .total-box {
+            text-align: right;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html">Account</a>
+        <a href="products.html">Collections</a>
+        <a href="product-detail.html">Details</a>
+        <a href="search.html">Search</a>
+        <a href="cart.html">Cart</a>
+        <a href="checkout.html">Checkout</a>
+    </nav>
+
+    <!-- Content -->
+    <main class="container">
+        
+        <div class="animate-fade">
+            <header class="center">
+                <h1>Shopping Cart</h1>
+                <p class="subtitle">Review your selection before checkout.</p>
+            </header>
+
+            <section class="mt-4">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Embellished Gown</strong></td>
+                            <td>1</td>
+                            <td>₹12,999</td>
+                            <td>₹12,999</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Designer Handbag</strong></td>
+                            <td>2</td>
+                            <td>₹7,899</td>
+                            <td>₹15,798</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="total-box">
+                    <p style="font-size: 1.25rem; color: var(--text-muted);">Grand Total</p>
+                    <h2 style="color: var(--primary); margin: 0.5rem 0;">₹28,797</h2>
+                    <a href="checkout.html" class="btn mt-4" style="padding: 1rem 3rem;">Proceed to Checkout</a>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 StyleSavvy. Designed with 💜 for fashion lovers.</p>
+    </footer>
+
+</body>
+</html>

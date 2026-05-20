@@ -1,0 +1,171 @@
+<html lang="en">
+<head>
+  <title>Your Cart – Fashion Marketplace</title>
+  <style>
+    body {
+      background: #faf7f4;
+      font-family: 'Segoe UI', sans-serif;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #ed7f9c;
+      color: #fff;
+      text-align: center;
+      padding: 24px 0;
+    }
+    .cart-container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 32px 28px;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.09);
+    }
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+    }
+    .cart-table th, .cart-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+    .cart-table th { background: #ffeeef; color: #c2185b;}
+    .remove-btn {
+      background: #e74c3c;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .remove-btn:hover { background: #c0392b;}
+    .total-row {
+      font-weight: bold;
+      color: #e67e22;
+      background: #fff8e1;
+    }
+    .checkout-btn {
+      padding: 13px 32px;
+      background: #ef4089;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      float: right;
+      margin-top: 18px;
+      box-shadow: 0 2px 7px #f8bbd0;
+    }
+    .checkout-btn:hover { background: #c2185b; }
+    @media (max-width: 700px) {
+      .cart-container { padding: 8px 3px;}
+      .cart-table th, .cart-table td { font-size: 15px; padding:7px 3px;}
+      .checkout-btn { width: 100%; float:none; margin-top:22px;}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🛒 Your Shopping Cart</h1>
+  <p>Review your fashion picks before checkout</p>
+</header>
+
+<div class="cart-container">
+  <table class="cart-table" id="cartTable">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Size</th>
+        <th>Price (₹)</th>
+        <th>Quantity</th>
+        <th>Subtotal (₹)</th>
+        <th>Remove</th>
+      </tr>
+    </thead>
+    <tbody id="cartBody">
+      <tr>
+        <td>Embellished Gown</td>
+        <td>M</td>
+        <td class="price">12999</td>
+        <td>
+          <input type="number" min="1" value="1" class="qty" style="width:60px;" onchange="updateSubtotal(this)">
+        </td>
+        <td class="subtotal">12999</td>
+        <td><button class="remove-btn" onclick="removeFromCart(this)">Delete</button></td>
+      </tr>
+      <tr>
+        <td>Designer Handbag</td>
+        <td>-</td>
+        <td class="price">7899</td>
+        <td>
+          <input type="number" min="1" value="2" class="qty" style="width:60px;" onchange="updateSubtotal(this)">
+        </td>
+        <td class="subtotal">15798</td>
+        <td><button class="remove-btn" onclick="removeFromCart(this)">Delete</button></td>
+      </tr>
+      <tr>
+        <td>Leather Jacket</td>
+        <td>L</td>
+        <td class="price">19499</td>
+        <td>
+          <input type="number" min="1" value="1" class="qty" style="width:60px;" onchange="updateSubtotal(this)">
+        </td>
+        <td class="subtotal">19499</td>
+        <td><button class="remove-btn" onclick="removeFromCart(this)">Delete</button></td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr class="total-row">
+        <td colspan="4">Total</td>
+        <td id="cartTotal">48296</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+  <button class="checkout-btn">Proceed to Checkout</button>
+</div>
+
+<script>
+  function updateSubtotal(input) {
+    var row = input.closest('tr');
+    var price = parseInt(row.querySelector('.price').textContent, 10);
+    var qty = parseInt(input.value, 10);
+    if (qty < 1 || isNaN(qty)) {
+      qty = 1;
+      input.value = 1;
+    }
+    var subtotal = price * qty;
+    row.querySelector('.subtotal').textContent = subtotal;
+    updateTotal();
+  }
+
+  function updateTotal() {
+    var total = 0;
+    document.querySelectorAll('.subtotal').forEach(function(cell){
+      var s = parseInt(cell.textContent, 10);
+      if (!isNaN(s)) total += s;
+    });
+    document.getElementById('cartTotal').textContent = total;
+  }
+
+  function removeFromCart(btn) {
+    var row = btn.closest('tr');
+    row.remove();
+    updateTotal();
+  }
+
+  document.querySelectorAll('.qty').forEach(function(qtyInput){
+    updateSubtotal(qtyInput);
+  });
+</script>
+
+</body>
+</html>

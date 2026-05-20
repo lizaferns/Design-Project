@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleSavvy – Search</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html">Account</a>
+        <a href="products.html">Collections</a>
+        <a href="product-detail.html">Details</a>
+        <a href="search.html">Search</a>
+        <a href="cart.html">Cart</a>
+        <a href="checkout.html">Checkout</a>
+    </nav>
+
+    <!-- Content -->
+    <main class="container">
+        
+        <div class="animate-fade">
+            <header class="center">
+                <h1>Search & Filter</h1>
+                <p class="subtitle">Find exactly what you're looking for in our collections.</p>
+            </header>
+
+            <section class="mt-4">
+                <form onsubmit="event.preventDefault(); alert('Filters applied!')">
+                    <h2 class="center">Refine Your Search</h2>
+                    
+                    <div class="form-group">
+                        <label for="search">Search by Name</label>
+                        <input type="text" id="search" name="search" placeholder="e.g. Gown, Jacket">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category">
+                            <option value="">All Categories</option>
+                            <option value="dresses">Dresses</option>
+                            <option value="jackets">Jackets</option>
+                            <option value="handbags">Handbags</option>
+                            <option value="shoes">Shoes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Max Price (₹)</label>
+                        <input type="number" id="price" name="price" placeholder="e.g. 5000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rating">Minimum Rating</label>
+                        <select id="rating" name="rating">
+                            <option value="">Any Rating</option>
+                            <option value="5">5 ★</option>
+                            <option value="4">4 ★ & up</option>
+                            <option value="3">3 ★ & up</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%;">Apply Filters</button>
+                </form>
+            </section>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 StyleSavvy. Designed with 💜 for fashion lovers.</p>
+    </footer>
+
+</body>
+</html>
